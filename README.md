@@ -1,208 +1,308 @@
-<div align="center">
+# NEON SURVIVORS — Complete Game Manual
 
-# ⚡ NEON SURVIVORS
-
-**赛博朋克俯视角生存射击游戏 · 浏览器在线即玩 · 无需安装**
-
-[![Deploy to GitHub Pages](https://github.com/inamoka244/NEON-SURVIVORS/actions/workflows/deploy.yml/badge.svg)](https://github.com/inamoka244/NEON-SURVIVORS/actions/workflows/deploy.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-06b6d4.svg)](LICENSE)
-![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6?logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-7-a463ff?logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38bdf8?logo=tailwindcss&logoColor=white)
-
-### ▶▶ [立即游玩 / PLAY NOW](https://inamoka244.github.io/NEON-SURVIVORS/) ◀◀
-
-*A futuristic top-down cyberpunk survival shooter — battle endless robotic swarms,
-annihilate colossal cybernetic titans, and extract with illegal combat technologies.*
-*Built as a single self-contained HTML file. No install, no plugins, just play.*
-
-</div>
+> Play online: **https://inamoka244.github.io/NEON-SURVIVORS/**
+>
+> This is the full gameplay handbook and developer guide. For a quick overview, see the [README](../README.md).
 
 ---
 
-## 📖 目录
+## Table of Contents
 
-[游戏简介](#游戏简介) · [在线游玩](#在线游玩) · [游戏特性](#游戏特性) · [操作说明](#操作说明) · [游戏系统](#游戏系统) · [技术架构](#技术架构) · [项目结构](#项目结构) · [本地开发](#本地开发) · [部署说明](#部署说明) · [游戏教程](#游戏教程) · [许可证](#许可证)
+1. [Getting Started: Your First Run](#1-getting-started-your-first-run)
+2. [Full Control Reference](#2-full-control-reference)
+3. [The Three Game Modes](#3-the-three-game-modes)
+4. [Agent Guide (Playable Characters)](#4-agent-guide-playable-characters)
+5. [Map Guide](#5-map-guide)
+6. [Weapon Deep Dive](#6-weapon-deep-dive)
+7. [Upgrade Pool & Rarities](#7-upgrade-pool--rarities)
+8. [Bestiary](#8-bestiary)
+9. [Boss Milestone Guide](#9-boss-milestone-guide)
+10. [Pickups Reference](#10-pickups-reference)
+11. [Meta-Progression: Coins & the Cyber Armory](#11-meta-progression-coins--the-cyber-armory)
+12. [Achievements](#12-achievements)
+13. [Scoring & the Leaderboard](#13-scoring--the-leaderboard)
+14. [Save Files](#14-save-files)
+15. [Playing on Mobile](#15-playing-on-mobile)
+16. [The 20-Minute Survival Timeline (Advanced Strategy)](#16-the-20-minute-survival-timeline-advanced-strategy)
+17. [Developer Guide](#17-developer-guide)
 
-## 🎮 游戏简介
+---
 
-**NEON SURVIVORS** 是一款受 Vampire Survivors 启发的赛博朋克题材俯视角生存射击游戏。
-你将扮演经过义体改造的作战特工，空降到霓虹都市、生化实验室或外星废土，
-面对无穷无尽的机械狂潮：自动开火、走位躲避、拾取经验、三选一升级强化火力，
-在 Boss 弹幕风暴中活到最后一秒。
+## 1. Getting Started: Your First Run
 
-完整玩法教学请阅读 **[docs/TUTORIAL.md](docs/TUTORIAL.md)**。
+1. Launch the game to reach the main menu. **SURVIVAL** (standard survival) is selected by default.
+2. The default agent is **VIPER** (Cyber Assassin) and the default map is **NEON CITY** — just hit START to drop in.
+3. In your first seconds you only need to worry about three things:
+   - **Positioning**: move with WASD / arrow keys — your weapon **fires automatically** (on by default, no button needed);
+   - **Leveling**: slain enemies drop cyan XP crystals; walk near them to collect. Fill the XP bar to open a **pick-1-of-3** upgrade draft;
+   - **Health**: the red bar (bottom-left) is HP and the blue bar is SHIELD. A depleted shield only starts recharging after 3 seconds, and base HP regen is slow (0.5/s) — so **dodging bullets matters more than tanking them**.
+4. In SURVIVAL the goal is to **survive 20 minutes (1,200 seconds)**. Dying never claws back coins you already picked up — coins bank to your save the instant you touch them.
+5. Death or victory opens the results screen: final score, coins earned and your final build at a glance. Hit **REDEPLOY AGENT** to jump straight back in.
 
-## 🌐 在线游玩
+**New-player advice**: for your first few runs, don't chase damage. Prioritize survival cards like **Cyber-Biotic Core** (+30 max HP and heals 40) and **Tachyon Thrusters** (+move speed), and learn to "kite a conga line" — circle around so enemies cluster into a trail behind you, then turn and mow them down.
 
-| 项目 | 地址 |
-| --- | --- |
-| **游戏入口** | https://inamoka244.github.io/NEON-SURVIVORS/ |
-| 代码仓库 | https://github.com/inamoka244/NEON-SURVIVORS |
-| 部署方式 | GitHub Actions 自动构建 → GitHub Pages |
+## 2. Full Control Reference
 
-> 现代浏览器（Chrome / Edge / Firefox / Safari）均可直接运行，桌面端与移动端皆已适配。
-
-## ✨ 游戏特性
-
-- **三种游戏模式** — SURVIVAL（20 分钟标准生存）、ENDLESS（无限缩放）、BOSS RUSH（精英挑战）
-- **5 名可解锁特工** — VIPER / TITAN / CIPHER / NOVA / SPECTRE，各有专属起始武器、被动与终极技能
-- **3 张主题地图** — 不同难度系数、障碍布局与危险区（电网 / 辐射）
-- **7 种武器 + Mk 升级** — 每种武器可升级至 Mk.5，伤害与弹道数量全面成长
-- **三选一升级卡池** — common / rare / epic / legendary 四档稀有度
-- **5 类敌人 AI** — 追猎者、突袭者、狙击手、暴徒、自爆者，随时间推移逐步解锁登场
-- **里程碑 Boss 战** — 第 3 / 7 / 12 / 18 分钟降临巨型 Boss，五连扇形弹幕 + 十六向环形弹幕
-- **元进度系统** — Cyber Coins → Cyber Armory 8 项永久升级 → 解锁角色与地图
-- **10 项成就** — 完成战斗里程碑即奖励金币
-- **本地排行榜** — 记录历史前 20 名 + 生涯作战统计
-- **100% 程序化音频** — Web Audio API 实时合成赛博合成波 BGM（124/142 BPM）与全武器音效，零音频素材
-- **移动端支持** — 虚拟摇杆 + DASH/ULTIMATE 按钮，触屏设备自动启用
-
-## 🕹️ 操作说明
-
-| 操作 | 键盘 / 鼠标 | 触屏 |
+| Action | Keyboard / Mouse | Touch |
 | --- | --- | --- |
-| 移动 | `W` `A` `S` `D` 或方向键 | 左下角虚拟摇杆 |
-| 瞄准 | 鼠标位置（可开启自动瞄准） | 自动锁定最近敌人 |
-| 开火 | 自动开火默认开启（可在设置中改为按住左键开火） | 自动开火 |
-| 冲刺 | `Space` / `Shift`（短暂无敌帧） | DASH 按钮 |
-| 终极技能 | `E` / `Q`（能量充满后释放） | ULTIMATE 按钮 |
-| 暂停 | `Esc` | HUD 暂停按钮 |
+| Move | `W` `A` `S` `D` or arrow keys (diagonals auto-normalized) | Virtual joystick, bottom-left |
+| Aim | Mouse position (enable AUTO-AIM TARGETING in Settings to lock the nearest enemy within 750 px) | Auto-aims at the nearest enemy |
+| Fire | **Auto-fire is on by default**; disabling it in Settings requires holding the left mouse button | Auto-fire |
+| Dash | `Space` / left `Shift` / right `Shift` | DASH button |
+| Ultimate | `E` or `Q` (button lights up when fully charged) | ULTIMATE button |
+| Pause | `Esc` or the top-right HUD button | HUD pause button |
 
-## 🧩 游戏系统
+**Dash mechanics**: a dash lasts 0.22 seconds at 2.8× move speed with a 2.2-second cooldown. You are **completely invulnerable** during the dash and for 0.1 s after it ends, leaving an afterimage trail. Dash direction follows your current movement (toward the crosshair if standing still).
 
-### 游戏模式
+**Ultimate mechanics**: every enemy hit charges **1.2 energy**; at 100 you can unleash, and the effect lasts 4 seconds (per-agent effects below).
 
-| 模式 | 说明 |
-| --- | --- |
-| **SURVIVAL** | 标准协议：坚持 **20 分钟（1200 秒）** 即获胜，结算额外 **+500 Cyber Coins** |
-| **ENDLESS** | 无限缩放：敌人强度永续增长，冲击高分 |
-| **BOSS RUSH** | 精英挑战：连续迎接巨型 Boss |
+**Other rules**: contact damage ticks every frame you touch an enemy; armor reduces incoming damage by a percentage; coins bank the moment they're picked up, so playing safe never loses you currency.
 
-### 可玩角色
+## 3. The Three Game Modes
 
-| 角色 | 称号 | 起始武器 | 被动 | 终极技能 | 解锁条件 |
+| Mode | Goal | Notes |
+| --- | --- | --- |
+| **SURVIVAL** | Survive 20 minutes | The only mode with a victory screen. Reach 1,200 seconds to win and bank an extra **+500 Cyber Coins** |
+| **ENDLESS** | Chase the high score | No victory condition; enemy power scales forever |
+| **BOSS RUSH** | Chase the high score | No victory condition; in the current version its spawning logic matches ENDLESS, positioned as the "boss-fight experience" mode |
+
+> Boss milestones (minutes 3 / 7 / 12 / 18) trigger in **all three modes**; only SURVIVAL settles a victory at the 20-minute mark.
+
+## 4. Agent Guide (Playable Characters)
+
+| Agent | Title | Starting Weapon | Passive (actual values) | Ultimate | Unlock |
 | --- | --- | --- | --- | --- | --- |
-| **VIPER** | Cyber Assassin | Pulse Blaster | 速度 / 暴击强化 | NEON CHRONO BLINK | 初始解锁 |
-| **TITAN** | Exo-Juggernaut | Scatter Shocker | 血量 / 护盾 / 护甲强化 | TITAN FORTRESS | 初始解锁 |
-| **CIPHER** | Netrunner Hacker | Tesla Arc Gun | 磁吸 / 冷却强化 | OVERLOAD EMP | 累计消灭 150 名敌人 |
-| **NOVA** | Quantum Operative | Dual Plasma SMGs | 伤害 / 射速强化 | SUPERNOVA BARRAGE | 击败任意 Boss |
-| **SPECTRE** | Void Phantom | Singularity Vortex | 全武器 +1 弹 / 暴伤强化 | SINGULARITY COLLAPSE | 单局得分 50,000+ |
+| **VIPER** | Cyber Assassin | Pulse Blaster | Move speed 340, crit chance 20%, crit multiplier 2.2 | **NEON CHRONO BLINK** | Unlocked from start |
+| **TITAN** | Exo-Juggernaut | Scatter Shocker | HP 160, shield 80, armor 15%, move speed 275 | **TITAN FORTRESS** | Unlocked from start |
+| **CIPHER** | Netrunner Hacker | Tesla Arc Gun | Magnet radius 210, cooldown reduction 20%, HP 90 | **OVERLOAD EMP** | Eliminate **150** enemies (career total) |
+| **NOVA** | Quantum Operative | Dual Plasma SMGs | Damage ×1.25, fire rate ×1.20, pierce +1 | **SUPERNOVA BARRAGE** | Defeat any **Boss** |
+| **SPECTRE** | Void Phantom | Singularity Vortex | +1 projectile on every weapon, crit multiplier 2.6, crit chance 15%, HP 110 | **SINGULARITY COLLAPSE** | Score **50,000+** in a single run |
 
-### 战场地图
+### Ultimate Skills in Detail
 
-| 地图 | 难度系数 | 环境特征 | 解锁条件 |
+- **NEON CHRONO BLINK (VIPER)**: instantly sprays **36 plasma bolts** in all 360° directions (65 damage each, piercing 3 targets) — wipes out any surround in a blink.
+- **TITAN FORTRESS (TITAN)**: deals **140 × damage multiplier** to every enemy within 400 px, blasts them back hard, and **clears all enemy bullets on screen** — the panic button when a boss ring has you cornered.
+- **OVERLOAD EMP (CIPHER)**: deals **120 × damage multiplier** to every enemy on screen, **stuns them for 2.5 seconds**, and clears all enemy bullets.
+- **SUPERNOVA BARRAGE (NOVA)**: calls **8 orbital bombardments** around the agent (one every 150 ms within ±600 px, each a 120 px-radius blast for 180 × damage multiplier).
+- **SINGULARITY COLLAPSE (SPECTRE)**: launches **3 giant singularity orbs** (120 damage, infinite pierce) that crawl forward devouring entire swarms.
+
+> Unlock progress is tracked in your **career statistics** (career kills / career boss kills / best single-run score) and accumulates across runs — it is never lost.
+
+## 5. Map Guide
+
+| Map | Difficulty | Hazards | Obstacles | Unlock |
+| --- | --- | --- | --- | --- |
+| **NEON CITY** (Sector 7 — Lower Slums) | ×1.0 | Electric fences on both sides (radius 45, continuous damage) | 2 barriers + 2 pillars + 2 crates | Unlocked from start |
+| **CYBERNETIC LABORATORY** (Apex Bio-Tech Facility) | ×1.25 | Two radiation fields (radius 60, top and bottom) | 4 generators, one per corner | Unlocked from start |
+| **ALIEN WASTELAND** (Forbidden Zone Zero) | ×1.5 | 2 radiation fields (radius 70) + 1 central electric fence (radius 50), higher damage | 2 pillars + 2 barriers | **Survive 5 minutes in a single run** |
+
+**Key points**:
+
+- The difficulty multiplier scales both enemy **HP (×35%/minute × multiplier)** and **damage (×25%/minute × multiplier)** — ALIEN WASTELAND enemies are noticeably tankier and hit harder, but drops and XP come from the same pool, making it the score-chasing map.
+- Hazard zones (electric fences / radiation) drain HP every frame you stand in them — never plant your feet inside one while DPS-ing.
+- Obstacles block **the player, enemies, and every projectile except the Railgun** — great for funneling enemies, but they also block your own shots; the Railgun is the only weapon that ignores obstacles.
+
+## 6. Weapon Deep Dive
+
+| Weapon | Class | Damage | Fire Rate (shots/s) | Projectiles | Bullet Speed | Pierce | Trait |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Pulse Blaster** | Kinetic | 24 | 4.5 | 1 | 720 | 1 | Balanced, dependable energy pistol |
+| **Dual Plasma SMGs** | Rapid Fire | 14 | 11.0 | 2 | 800 | 1 | Twin fast guns, point-blank DPS hose |
+| **Scatter Shocker** | Heavy Burst | 22 | 1.8 | 6 | 640 | 2 | Wide 0.42-rad shotgun fan, crowd-mower |
+| **Hyper Railgun** | Sniper | 85 | 1.2 | 1 | 1600 | **999** | Rail-slings through everything, **ignores obstacles** |
+| **Tesla Arc Gun** | Chain Energy | 32 | 2.2 | 1 | 900 | 1 | On hit, arcs chain to **3 targets** (0.75× damage, ×0.8 per jump, up to 220 px away) |
+| **Micro-Swarm Missiles** | Explosive | 45 | 1.5 | 2 | 520 | 1 | **Homing** (turn rate 0.15), explodes on impact (radius 65, 0.8× splash damage) |
+| **Singularity Vortex** | Gravity | 18 | 1.0 | 1 | 220 | **999** | Slow-moving singularity (3.5 s lifetime, radius 24) that grinds whatever it touches |
+
+### Mk Level Scaling Formulas
+
+- Per-level damage: `base damage × (1 + 0.25 × (Mk − 1))`;
+- **Mk.3**: projectiles **+1**;
+- **Mk.5**: another **+1** projectile and damage ×1.35;
+- Every weapon caps at **Mk.5**, and you can equip at most **4 weapons** at once.
+
+Worked example — Scatter Shocker at Mk.5: 22 × 2 × 1.35 ≈ 59.4 damage per pellet, 8 pellets, wide fan. That's the birth of a screen-clearer.
+
+## 7. Upgrade Pool & Rarities
+
+Every level-up rolls **3 distinct cards** from the pool (pick one in the modal):
+
+- **Weapon Mk upgrades**: cards that raise an equipped weapon's Mk tier (Mk.2 = rare/blue, Mk.3–4 = epic/purple, Mk.5 = legendary/gold);
+- **Weapon installs**: while you have fewer than 4 weapons equipped, unequipped weapons appear as epic cards titled `INSTALL: <weapon>`;
+- **Stat boosts** (10 kinds):
+
+| Stat Card | Rarity | Effect |
+| --- | --- | --- |
+| Plasma Overcharge | rare | All weapons +15% damage |
+| Neural Overclocking | rare | Fire rate +14% |
+| Cyber-Biotic Core | common | Max HP +30 and instantly heal 40 HP |
+| Deflector Matrix | rare | Max shield +25 and instantly restore 25 shield |
+| Tachyon Thrusters | common | Move speed +30, dash cooldown ×0.85 |
+| Targeting Sub-Routine | epic | Crit chance +8%, crit multiplier +0.4 |
+| Quantum Vacuum Siphon | common | Pickup magnet radius +65 |
+| Splitter Capacitor | **legendary** | **+1 projectile on every weapon** |
+| Depleted Uranium Core | rare | All weapons pierce +1, bullet speed +10% |
+| Nanite Repair Swarm | rare | HP regen +1.5/s |
+
+**Draft priorities**: early game pick HP / move speed to stay alive → mid game grab Splitter Capacitor and Depleted Uranium Core to scale volume → late game amplify with Plasma Overcharge and Targeting Sub-Routine for crit damage.
+
+## 8. Bestiary
+
+| Enemy | HP | Speed | Contact Damage | XP | Coins | Behavior |
+| --- | --- | --- | --- | --- | --- | --- |
+| **CHASER** | 45 | 160 | 12 | 10 | 3 | Beelines toward you |
+| **STALKER** | 65 | 210 | 18 | 18 | 5 | Winds up a **lunge (×2.8 speed)** when within 180 px, once every 3 s |
+| **SNIPER** | 50 | 140 | 15 | 22 | 6 | Kites to keep a 260–420 px gap; fires a 18-damage shot every 2.2 s within 500 px |
+| **BRUTE** | 220 | 110 | 28 | 45 | 12 | Every 4.5 s slams the ground within 220 px (radius-140 shockwave, 22 damage + screen shake) |
+| **KAMIKAZE** | 35 | 230 | 30 | 15 | 4 | Charges in and **self-destructs** within 40 px (radius-90 blast, 35 damage + 32 direct) |
+
+### Spawn Rules & Scaling Curves
+
+- Spawn interval shrinks over time: `max(0.35, 1.2 − alive minutes/600 × 0.75)`... in practice it bottoms out at **0.35 s by the 10-minute mark**;
+- On-screen enemy cap: **90**;
+- Enemy HP scaling: `45 × (1 + minutes × 0.35) × map multiplier`; damage scaling: `12 × (1 + minutes × 0.25) × map multiplier`;
+- Type unlock timeline: **Stalkers** join the spawn pool at minute 1, **Snipers** at minute 2, **Brutes** at minute 3 and **Kamikazes** at minute 4.
+
+## 9. Boss Milestone Guide
+
+- Bosses descend at **minutes 3 / 7 / 12 / 18**, preceded by a full-screen red "EMERGENCY THREAT PROTOCOL" alert and music switching to the 142 BPM boss theme;
+- **Minute 3: CYBER-MECH TITAN** (HP 3,500 × map multiplier);
+- **Minutes 7 / 12 / 18: BIO-SYNTH OVERLORD** (HP 6,500 × map multiplier);
+- Boss stats: contact damage 35, radius 42; drops **3 × 25 coins + a large medkit + a magnet** and awards 200 XP;
+- **Dual bullet-hell patterns**: a **five-shot fan spread** every 1.8 s (14 damage per bolt) and a **sixteen-direction ring** every 5.5 s (16 damage per bolt).
+
+**How to fight them**:
+
+1. The boss charges up with a screen shake before each ring — use dash i-frames to slip through the gaps between bolts;
+2. Don't tunnel-vision on the boss: minions keep spawning during the fight (up to 90 on screen) — carve out an escape lane first;
+3. TITAN's and CIPHER's ultimates clear all enemy bullets — save them for a ring wave for maximum value;
+4. Defeating any boss unlocks the NOVA agent and advances the related achievements.
+
+## 10. Pickups Reference
+
+| Pickup | Color | Drop Chance | Effect |
 | --- | --- | --- | --- |
-| **NEON CITY**（Sector 7 - Lower Slums） | ×1.0 | 两处电网危险区 | 初始解锁 |
-| **CYBERNETIC LABORATORY**（Apex Bio-Tech Facility） | ×1.25 | 四座生成器障碍 + 辐射区 | 初始解锁 |
-| **ALIEN WASTELAND**（Forbidden Zone Zero） | ×1.5 | 三处危险区，敌人更强 | 单局存活 5 分钟 |
+| XP crystal | cyan diamond | 100% | Adds XP; full bar triggers a level-up |
+| Cyber Coin | amber coin | 22% | +coins (3–12 depending on enemy type), banked to your save on pickup |
+| Medkit | green | 4% | Restores 35 HP |
+| Shield Cell | blue | 2% | Restores 40 shield |
+| Magnet | purple | 1.2% | **Vacuums every pickup on screen** to you |
+| EMP Nuke | pink | 0.8% | **Wipes every non-boss enemy** (bosses take 200 damage) |
 
-### 武器库
+Pickups inside your magnet radius (base 110) are actively pulled toward you — the bigger your magnet radius, the more efficient your "sweeping".
 
-| 武器 | 类别 | 伤害 | 射速（发/秒） | 弹数 | 特性 |
-| --- | --- | --- | --- | --- | --- |
-| Pulse Blaster | Kinetic | 24 | 4.5 | 1 | 均衡的能量手枪 |
-| Dual Plasma SMGs | Rapid Fire | 14 | 11.0 | 2 | 高速双持喷洒 |
-| Scatter Shocker | Heavy Burst | 22 | 1.8 | 6 | 近战扇形霰弹 |
-| Hyper Railgun | Sniper | 85 | 1.2 | 1 | 无限穿透、无视障碍 |
-| Tesla Arc Gun | Chain Energy | 32 | 2.2 | 1 | 链式电弧弹射 3 目标 |
-| Micro-Swarm Missiles | Explosive | 45 | 1.5 | 2 | 自动追踪 + 溅射爆炸 |
-| Singularity Vortex | Gravity | 18 | 1.0 | 1 | 缓速奇点、持续磨血 |
+## 11. Meta-Progression: Coins & the Cyber Armory
 
-> 每次升级 Mk 等级：伤害 ×(1 + 0.25×(等级-1))；Mk.3 追加 +1 弹；Mk.5 再 +1 弹且伤害 ×1.35。
+Cyber Coins are your cross-run currency. Spend them in the main menu's **ARMORY / SHOP** on 8 permanent upgrades:
 
-### 敌人与 Boss
+| Permanent Upgrade | Effect (per level) | Max Level | Base Price | Price Multiplier |
+| --- | --- | --- | --- | --- |
+| Nano Plating | Max HP +15 | 5 | 150 | ×1.8 |
+| Overcharged Capacitor | All weapons +10% damage | 5 | 200 | ×1.9 |
+| Cybernetic Thrusters | Move speed +25 | 5 | 120 | ×1.7 |
+| Synaptic Targeting | Crit chance +4% | 5 | 180 | ×1.8 |
+| Flux Magnetizer | Magnet radius +35 | 5 | 100 | ×1.6 |
+| Dermal Subdermal Weave | Armor +5% | 5 | 220 | ×2.0 |
+| Crypto Siphon | Coin gain +15% | 5 | 160 | ×1.8 |
+| Quantum Reconstructor | **+1 revive per run** | 2 | 800 | ×2.5 |
 
-敌人随时间逐步进化：**1 分钟**后出现突袭者 STALKER，**2 分钟**后出现狙击手 SNIPER，**3 分钟**后出现暴徒 BRUTE，**4 分钟**后出现自爆者 KAMIKAZE。敌人血量与伤害随存活时间线性增长，并叠加地图难度系数。
+- Price formula: `round(base price × multiplier^current level)` — each purchase raises the next; maxing one track costs tens of thousands of coins;
+- New saves start with a gift of **100 coins**;
+- **Recommended buy order**: Quantum Reconstructor first (revive safety net) → Flux Magnetizer + Cybernetic Thrusters (survivability & pickup efficiency) → Overcharged Capacitor / Synaptic Targeting (damage) → Nano Plating to round out.
 
-**Boss 在第 3 / 7 / 12 / 18 分钟降临**（全屏红色警报 + Boss 专属 BGM 变速）。Boss 拥有两套弹幕：五连扇形速射 + 十六向环形弹幕，击败后掉落大量金币、医疗包与磁铁。
+## 12. Achievements
 
-### 成长与元进度
-
-- **局内升级**：拾取 XP 水晶升级，从三张卡中挑选——武器 Mk 强化 / 新武器安装 / 10 种属性强化
-- **Cyber Armory（永久升级工坊）**：用 Cyber Coins 购买 8 项永久强化（血量 / 伤害 / 速度 / 暴击 / 磁吸 / 护甲 / 金币收益 / 复活次数），跨局生效
-- **成就系统**：10 项成就，完成即奖励金币
-- **计分公式**：`击杀 ×100 + 存活秒数 ×15 + 伤害 ÷20 + Boss ×2500`（胜利再 +10000）
-- **存档**：进度自动保存在浏览器 `localStorage`，无需登录
-
-## 🏗️ 技术架构
-
-| 层 | 技术 | 说明 |
+| Achievement | Condition | Reward |
 | --- | --- | --- |
-| 渲染层 | Canvas 2D + `requestAnimationFrame` | 网格、障碍、敌人、弹幕、粒子、伤害数字全部由 `GameEngine` 绘制，_deltaTime_ 步长限幅 0.1s |
-| UI 层 | React 19 + Tailwind CSS 4 | 主菜单 / HUD / 弹窗全部为 React 组件，以 30Hz 从引擎轮询快照 |
-| 音频层 | Web Audio API | 振荡器 + 噪声缓冲实时合成 BGM 与音效，三通道音量（Master / Music / SFX） |
-| 数据层 | `localStorage` | 8 个 `neon_survivors_*` 键：金币、元升级、解锁、成就、排行榜、设置、生涯统计 |
-| 构建 | Vite 7 + `vite-plugin-singlefile` | 产物为**单文件 `dist/index.html`**（约 389 KB / gzip 104 KB），任意静态托管可运行 |
+| First Blood | Your first kill | 50 |
+| Swarm Slayer | 500 career kills | 200 |
+| Titan Dismantler | Defeat the CYBER-MECH TITAN | 400 |
+| Bio-Synth Purifier | Defeat the BIO-SYNTH OVERLORD | 600 |
+| Neon Veteran | Survive 5 minutes in one run | 250 |
+| Apex Survivor | Survive 10 minutes in one run | 500 |
+| Crypto Baron | Collect 1,000 career coins | 300 |
+| Full Arsenal | Have 4 weapons equipped at once | 250 |
+| Critical Overdrive | 100 career critical hits | 200 |
+| Infinite Protocol | Reach wave 15 in ENDLESS | 500 |
 
-## 📁 项目结构
+> Note: the counters for Full Arsenal and Infinite Protocol are wired in a later patch (see the developer guide); the other 8 are fully tracked in the current version.
 
-```text
-NEON-SURVIVORS/
-├── .github/workflows/deploy.yml   # GitHub Pages 自动部署工作流
-├── index.html                     # 入口 HTML（内联赛博 UI 样式）
-├── package.json
-├── tsconfig.json
-├── vite.config.ts                 # singlefile 打包 + @ 别名
-├── LICENSE
-└── src/
-    ├── main.tsx                   # React 挂载入口
-    ├── App.tsx                    # 屏幕状态机 + 模态路由 + 引擎生命周期
-    ├── index.css
-    ├── game/                      # —— 纯游戏逻辑（不依赖 React）
-    │   ├── engine.ts              # GameEngine：主循环 / AI / Boss / 渲染
-    │   ├── constants.ts           # 武器 / 角色 / 地图数据表
-    │   ├── upgrades.ts            # 升级卡池生成
-    │   └── input.ts               # 键鼠 / 触屏输入管理器
-    ├── components/                # —— 13 个 UI 组件
-    │   ├── MainMenu.tsx  HUD.tsx  PauseMenu.tsx  GameOverModal.tsx
-    │   ├── CharacterSelectModal.tsx  MapSelectModal.tsx
-    │   ├── LevelUpModal.tsx  ArmoryModal.tsx  SettingsModal.tsx
-    │   ├── AchievementsModal.tsx  LeaderboardModal.tsx
-    │   ├── BossWarning.tsx  TouchControls.tsx
-    ├── services/
-    │   ├── audio.ts               # 程序化音频合成器
-    │   └── storage.ts             # localStorage 存档管理
-    ├── types/game.ts              # 全局类型定义
-    └── utils/cn.ts                # className 合并工具
-```
+## 13. Scoring & the Leaderboard
 
-## 💻 本地开发
+**Score formula**: `kills × 100 + seconds survived × 15 + total damage ÷ 20 + boss kills × 2500`; the victory screen adds a flat **+10,000**.
 
-**环境要求**：Node.js ≥ 20.19（推荐 22+）与 npm。
+- The LEADERBOARD keeps your local **top 20 runs**: mode, map, agent, kills, duration and date;
+- It also shows career stats: total kills, total playtime, boss kills, total runs.
 
-```bash
-git clone https://github.com/inamoka244/NEON-SURVIVORS.git
-cd NEON-SURVIVORS
-npm install        # 安装依赖（版本已在 package.json 中精确锁定）
-npm run dev        # 开发服务器，默认 http://localhost:5173
-npm run build      # 产出单文件 dist/index.html
-npm run preview    # 本地预览生产构建
-```
+## 14. Save Files
 
-## 🚀 部署说明
+All progress lives in your browser's `localStorage` (no login, nothing leaves your machine):
 
-仓库内置 GitHub Actions 工作流 `.github/workflows/deploy.yml`：
+| Save Key | Contents |
+| --- | --- |
+| `neon_survivors_coins` | Coin balance |
+| `neon_survivors_meta_upgrades` | Cyber Armory permanent upgrade levels |
+| `neon_survivors_characters` | Unlocked agents |
+| `neon_survivors_maps` | Unlocked maps |
+| `neon_survivors_achievements` | Achievement progress |
+| `neon_survivors_highscores` | Leaderboard (top 20) |
+| `neon_survivors_settings` | Volume and gameplay settings |
+| `neon_survivors_stats` | Career statistics |
 
-1. 每次向 `main` 分支推送代码即自动触发：安装依赖 → `vite build` → 上传构建产物 → 部署到 GitHub Pages
-2. 部署完成后即可通过 https://inamoka244.github.io/NEON-SURVIVORS/ 访问
-3. 也可以在 Actions 页面手动触发（`workflow_dispatch`）
+Saves are bound to this browser + domain: switching browsers or clearing site data resets progress. To do a full reset on purpose, run `localStorage.clear()` in the console and refresh.
 
-> 首次部署需要仓库开启 Pages：**Settings → Pages → Build and deployment → Source 选择 “GitHub Actions”**。
+## 15. Playing on Mobile
 
-## 📚 游戏教程
+- Touch devices **automatically show** the virtual controls (toggle ON-SCREEN TOUCH CONTROLS in Settings);
+- Joystick (bottom-left) to move — the further you push, the faster you go; **DASH** and **ULTIMATE** buttons bottom-right;
+- Aiming on touch relies on **auto-aim** — keep AUTO-AIM TARGETING enabled in Settings;
+- Landscape orientation is recommended; if the frame rate dips, disable SCREEN SHAKE and damage numbers in Settings.
 
-从第一局到通关 20 分钟、从解锁角色到 Mod 开发——完整教程见 **[docs/TUTORIAL.md](docs/TUTORIAL.md)**，内含：
+## 16. The 20-Minute Survival Timeline (Advanced Strategy)
 
-- 新手 5 分钟上手指南与全按键表
-- 三模式 / 五角色 / 三地图 / 七武器数据详解
-- 敌人图鉴、刷新规则与成长曲线公式
-- Boss 里程碑弹幕机制与掉落表
-- Cyber Armory 8 项永久升级成本公式与加点推荐
-- 计分公式、成就清单与存档结构
-- 开发者指南：如何新增武器 / 角色 / 地图，难度调参位置
+| Time | Situation | Strategy |
+| --- | --- | --- |
+| **0–3 min** | Only Chasers; spawn interval 1.2 → 1.0 s | Circle-kite into a conga line, fight up close, bank your first Mk.3; don't waste XP pickups at map edges |
+| **3 min** | **Boss 1: CYBER-MECH TITAN** | Save dash for the rings; orbit the boss in arcs so the fan spreads fire into open space |
+| **3–7 min** | Stalkers / Snipers enter the pool | Kill Snipers first (kiting is their whole personality); use obstacles to funnel and counter-attack |
+| **7 min** | **Boss 2: BIO-SYNTH OVERLORD** (HP nearly doubles) | Make sure you're at 4 weapons with Splitter Capacitor secured; punch through bullet waves with dash i-frames |
+| **7–12 min** | Brutes + Kamikazes mixed in; spawning nears 0.5 s | Move speed and magnet radius are lifelines; side-step Kamikazes the moment you hear/see their approach cue |
+| **12 min** | **Boss 3** | Check whether your Quantum Reconstructor revives are still stocked |
+| **12–18 min** | Damage scaling starts getting away from you | Only sweep the edges; keep the center clear for XP; hold your ultimate at 100 energy |
+| **18 min** | **Boss 4** | The last wall: drop the ultimate exactly on a ring wave, thread the gaps with i-frames |
+| **18–20 min** | The darkest hour before dawn | Stay calm, keep the big circle rolling, and survive to 1,200 s for **APEX SURVIVOR** |
 
-## 📄 许可证
+## 17. Developer Guide
 
-本项目基于 [MIT License](LICENSE) 开源。© 2026 Ahmed Diwani (inamoka244)
+### File Map
+
+| File | Responsibility |
+| --- | --- |
+| `src/game/engine.ts` | `GameEngine`: RAF main loop (delta capped at 0.1 s), player/weapon/projectile/enemy/pickup/particle updates, boss AI, spawning & difficulty scaling, Canvas rendering |
+| `src/game/constants.ts` | The `WEAPONS` / `CHARACTERS` / `MAPS` data tables |
+| `src/game/upgrades.ts` | `generateUpgradeOptions(player)`: weapon Mk cards / installs / 10 stat cards → shuffle and draw 3 |
+| `src/game/input.ts` | `InputManager`: keyboard & mouse listeners, WASD + arrows, touch joystick fields, Esc pause callback |
+| `src/services/storage.ts` | `storageManager`: coins / meta upgrades / unlocks / achievements / top-20 leaderboard / settings / career stats + `recordRun()` run settlement and unlock checks |
+| `src/services/audio.ts` | `soundManager`: 100% procedural WebAudio — a 124/142 BPM synthwave sequencer plus every weapon SFX |
+| `src/App.tsx` | Screen state machine (menu/playing/game_over) + modal routing + 30 Hz HUD polling |
+| `src/components/*.tsx` | 13 UI components (menu, HUD, modals, boss alert, touch controls) |
+| `src/types/game.ts` | All shared type definitions |
+
+### How to Extend
+
+- **Add a weapon**: append a `WeaponDef` entry to `WEAPONS` in `constants.ts` (including its 5 `levelDescriptions`), add its id to the `allWeaponIds` list in `upgrades.ts`, and add a synth voice to the `playShoot` switch in `audio.ts`.
+- **Add an agent**: add a `CharacterDef` to `CHARACTERS` (`statModifiers` merge straight into player stats); the unlock logic lives at the `unlockCharacter` call sites inside `storage.recordRun()`.
+- **Add a map**: add a `MapData` entry to `MAPS` (with `obstacles` / `hazards` coordinates); unlocks likewise live in `recordRun()` (e.g. `timeSurvived >= 300 → unlockMap('alien_wasteland')`).
+- **Tune difficulty**: spawn interval and the enemy cap live in `updateSpawning()` in `engine.ts`; the HP/damage scaling curves live in `spawnEnemyWave()` (`hpScale` / `dmgScale`); boss HP and milestones live in `spawnBoss()`.
+- **UI theme**: neon palette, scanlines and glow styles are concentrated in the inline `<style>` of `index.html` and Tailwind classes.
+
+### Reserved Extension Points (not wired in the current version)
+
+- A `shield_bearer` enemy type and a `boss_dreadnought` type are defined but not yet implemented (the minute-12/18 milestones currently spawn the same BIO-SYNTH OVERLORD as minute 7);
+- The `waveNumber` field is declared but never incremented — the ENDLESS wave counter and the Infinite Protocol achievement hook are pending;
+- The Full Arsenal (4-weapon) achievement's automatic counter is pending;
+- The `quality` settings field exists but has no UI toggle yet.
+
+---
+
+Good luck out there, agent. **SEE YOU IN THE GRID.**
